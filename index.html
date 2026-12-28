@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#183e2b" />
+    <meta name="theme-color" content="#193e2c" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <meta
       name="description"
       content="Cow Family makes and offers a fresh roti to cows each day on your behalf."
@@ -19,10 +20,10 @@
       :root {
         --green: #193e2c;
         --dark: #183528;
-        --orange: #bd5d26;
-        --cream: #f7f4eb;
-        --line: #d9ddcf;
-        --muted: #5e6b5f;
+        --orange: #a52d24;
+        --cream: #faf6ec;
+        --line: #ded5c6;
+        --muted: #5f665c;
       }
       * {
         box-sizing: border-box;
@@ -73,19 +74,18 @@
       }
       .mark {
         position: relative;
-        width: 56px;
-        height: 56px;
+        width: 62px;
+        height: 62px;
         flex: 0 0 auto;
         overflow: hidden;
         border-radius: 50%;
+        box-shadow: 0 0 0 1px rgba(133, 43, 33, 0.2);
       }
       .mark img {
-        position: absolute;
-        width: 160.8%;
-        max-width: none;
-        height: auto;
-        left: -11%;
-        top: -11%;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
       }
       .brand strong {
         font:
@@ -236,7 +236,7 @@
         font-weight: 400;
       }
       .strip {
-        background: var(--green);
+        background: #852b23;
         color: #fff;
         padding: 26px 0;
       }
@@ -255,7 +255,7 @@
       .strip span {
         font-size: 13px;
         letter-spacing: 0.06em;
-        color: #e4e9d8;
+        color: #f7e7ca;
       }
       .section {
         padding: 100px 0;
@@ -304,7 +304,7 @@
         margin: 0;
       }
       .offer {
-        background: #e9eddf;
+        background: #efe9db;
       }
       .offer-grid {
         display: grid;
@@ -360,13 +360,13 @@
         margin-right: 12px;
       }
       .price-card .upi-button {
-        background: #f7f4eb;
+        background: #faf6ec;
         color: var(--green);
-        border-color: #f7f4eb;
+        border-color: #faf6ec;
         margin-top: 26px;
       }
       .price-card .upi-button:hover {
-        background: #e9eddf;
+        background: #f0e2c8;
       }
       .price-card .upi-button:disabled {
         background: #e3e7df;
@@ -415,7 +415,7 @@
         margin: 14px 0 0;
       }
       .join {
-        background: #f0dfc6;
+        background: #f1e4d3;
         padding: 85px 0;
       }
       .join-grid {
@@ -494,7 +494,7 @@
         width: 100%;
       }
       .enquiry-form :focus-visible {
-        outline: 3px solid #d57838;
+        outline: 3px solid #a52d24;
         outline-offset: 2px;
       }
       .contact-card h3 {
@@ -574,7 +574,7 @@
       }
       a:focus-visible,
       button:focus-visible {
-        outline: 3px solid #d57838;
+        outline: 3px solid #a52d24;
         outline-offset: 4px;
       }
       @media (max-width: 760px) {
@@ -605,8 +605,8 @@
           font-size: 9px;
         }
         .mark {
-          width: 48px;
-          height: 48px;
+          width: 50px;
+          height: 50px;
         }
         .hero {
           padding: 0 0 48px;
@@ -696,7 +696,7 @@
     </div>
     <header class="wrap nav">
       <a class="brand" href="#home" aria-label="Cow Family home"
-        ><span class="mark"><img src="assets/cow-family-logo.png" alt="" /></span
+        ><span class="mark"><img src="assets/cow-family-logo-refined.png" alt="" /></span
         ><span
           ><strong>Cow Family</strong
           ><small>Ek roti gau mata ke naam</small></span
@@ -886,7 +886,7 @@
         <div class="footer-grid">
           <div>
             <a class="brand" href="#home"
-              ><span class="mark"><img src="assets/cow-family-logo.png" alt="" /></span
+              ><span class="mark"><img src="assets/cow-family-logo-refined.png" alt="" /></span
               ><span
                 ><strong>Cow Family</strong
                 ><small>Ek roti gau mata ke naam</small></span
