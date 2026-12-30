@@ -939,6 +939,31 @@
         });
       }
       const ENQUIRY_URL = "https://script.google.com/macros/s/AKfycbzaVxo7r7uP7aj0EWV5KRXbdH3mL9TITML7ySziXkHXTCyFW3LNkd-YHzPMNDexn90I/exec";
+      // Keep the original page content visible if the admin service is unavailable.
+      window.cowFamilyReceiveContent = (data) => {
+        if (!data || !Array.isArray(data.testimonials) || !Array.isArray(data.patrons)) return;
+        const quotes = document.querySelector('.quotes');
+        const patrons = document.querySelector('.patron-list');
+        const quoteNodes = data.testimonials.map(({name, quote}) => {
+          const article = document.createElement('article'); article.className = 'quote';
+          const text = document.createElement('p'); text.textContent = '“' + quote + '”';
+          const byline = document.createElement('small'); byline.textContent = '— ' + name;
+          article.append(text, byline); return article;
+        });
+        const patronNodes = data.patrons.map(({name, image, crop}) => {
+          const article = document.createElement('article'); article.className = 'patron';
+          const logo = document.createElement('img'); logo.alt = ''; logo.loading = 'lazy';
+          if (/^(https:\/\/|assets\/)[^\s]+$/i.test(image)) logo.src = image;
+          if (crop) logo.className = 'care-logo';
+          const heading = document.createElement('h3'); heading.textContent = name;
+          article.append(logo, heading); return article;
+        });
+        quotes.replaceChildren(...quoteNodes); patrons.replaceChildren(...patronNodes);
+      };
+      const contentScript = document.createElement('script');
+      contentScript.src = ENQUIRY_URL + '?callback=cowFamilyReceiveContent&v=' + Date.now();
+      document.head.append(contentScript);
+
       document.getElementById("enquiry-form").addEventListener("submit", async (event) => {
         event.preventDefault();
         const form = event.currentTarget;
