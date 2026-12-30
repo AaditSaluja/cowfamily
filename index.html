@@ -952,7 +952,7 @@
         status.textContent = "Sending your enquiry…";
         try {
           await fetch(ENQUIRY_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({name, phone, message}) });
-          status.textContent = "Your enquiry was sent, but we can’t confirm delivery here. Please call or WhatsApp Shekhar if you don’t hear back.";
+          status.textContent = "Your enquiry was sent.";
           button.textContent = "Enquiry sent";
         } catch (error) {
           status.textContent = "We couldn’t send your enquiry. Please call or message Shekhar on WhatsApp.";
